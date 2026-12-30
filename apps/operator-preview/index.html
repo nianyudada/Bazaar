@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>邻聚 · 运营工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8efeb;color:#203b33;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #df9b43;outline-offset:2px}
+.shell{max-width:480px;min-height:100dvh;margin:auto;background:#f5f7f3;box-shadow:0 0 45px #28433816;position:relative;padding-bottom:86px}
+header{background:#164b3d;color:#fff;padding:19px 20px 24px;border-radius:0 0 26px 26px}
+.top,.row,.between{display:flex;align-items:center;gap:10px}.between,.top{justify-content:space-between}.top a{font-size:12px;text-decoration:none;border:1px solid #ffffff50;padding:7px 10px;border-radius:18px}
+.brand{font-weight:750;letter-spacing:2px}.brand small{font-weight:400;letter-spacing:0;opacity:.8}.role{margin-top:18px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#c8e4d7}
+select{border:1px solid #b7c9be;border-radius:10px;padding:8px;background:white;color:#23483b}.role select{background:#ffffff15;color:white;border-color:#ffffff40}.role option{color:#203b33}
+h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:1px;margin:12px 0 3px}h2{font-size:19px}h3{font-size:16px}.sub{font-size:13px;color:#63796f}.hero-sub{color:#c3ded1;font-size:13px}
+main{padding:18px 16px}.section{margin:0 0 22px}.section>.between{margin-bottom:10px}.card{background:white;border:1px solid #dce5dd;border-radius:17px;padding:15px;margin-bottom:10px;box-shadow:0 3px 9px #1f493809}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}.stat{background:white;border:1px solid #d9e5db;border-radius:15px;padding:13px 6px;text-align:center;color:#335547}.stat b{display:block;font-size:25px;color:#165340}.stat span{font-size:12px}
+.tag{display:inline-block;border-radius:20px;background:#e5f1e7;color:#296347;font-size:12px;padding:4px 9px;white-space:nowrap}.tag.warn{background:#fff0d5;color:#865100}.tag.done{background:#e6edfa;color:#345785}.tag.muted{background:#edf0ed;color:#59665e}
+.meta{font-size:13px;color:#596e63;margin:6px 0;overflow-wrap:anywhere}.card h3{margin:8px 0 3px;overflow-wrap:anywhere}.btn{border:0;border-radius:11px;padding:11px 15px;min-height:44px;background:#17644d;color:white;font-weight:650}.btn.alt{background:#e7efe8;color:#20553f}.btn.danger{background:#fbe9e4;color:#903d28}.btn:disabled{opacity:.5;cursor:wait}.link{background:none;border:0;color:#17644d;font-weight:650;padding:8px 0;min-height:42px}.full{width:100%}
+nav{position:fixed;bottom:0;width:min(100%,480px);background:#fffffff5;border-top:1px solid #d7e2d9;display:flex;justify-content:space-around;padding:7px 8px max(8px,env(safe-area-inset-bottom));z-index:2;backdrop-filter:blur(10px)}nav button{border:0;background:none;color:#62766a;flex:1;min-height:52px;font-size:12px;border-radius:12px}nav button.active{color:#14543e;background:#e4efe6;font-weight:700}nav svg{display:block;width:23px;height:23px;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.field{width:100%;border:1px solid #c9d7cb;border-radius:12px;padding:12px;background:white;color:#203b33;min-height:46px}.search{display:flex;gap:8px;margin:12px 0}.search input{min-width:0;flex:1}.filters{display:flex;gap:7px;overflow:auto;padding:3px 0 12px}.chip{white-space:nowrap;border:1px solid #cbd9cd;border-radius:20px;padding:8px 12px;background:white;color:#456052;min-height:38px}.chip.active{background:#215d48;color:white;border-color:#215d48}
+.empty{text-align:center;padding:28px 12px;color:#6b7c72}.notice{padding:11px 13px;background:#e5eee5;border-radius:12px;font-size:13px;margin-bottom:12px;color:#345644}
+dialog{border:0;border-radius:22px;padding:20px;width:min(440px,calc(100% - 24px));max-height:85dvh;color:#203b33;box-shadow:0 12px 60px #102c3040}dialog::backdrop{background:#172c2390}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.actions .btn{flex:1}.close{border:0;background:#edf2ed;border-radius:50%;width:40px;height:40px;font-size:22px;color:#294c3d}textarea{resize:vertical;min-height:90px;margin-top:8px}#toast{position:fixed;bottom:83px;left:50%;transform:translateX(-50%);background:#173e31;color:white;padding:10px 17px;border-radius:12px;z-index:5;max-width:90%;display:none}
+@media(min-width:600px){.shell{margin:18px auto;min-height:calc(100dvh - 36px);border-radius:26px;overflow:clip}header{border-radius:26px 26px 26px 26px}nav{bottom:18px;border-radius:0 0 26px 26px}}
+</style>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="mobile-ui">
+<script src="/identity-preview.js"></script>
+<div class="shell">
+<header>
+<div class="top"><div class="brand"><span class="mobile-mark" aria-hidden="true">邻</span> 邻聚 <small>· 运营工作台</small></div><a href="/">返回运营后台 ↗</a></div>
+<h1 id="title">运营首页</h1><p class="hero-sub">平台运营人员 · 本地移动端模拟</p>
+</header>
+<main id="content" aria-live="polite"><p class="lj-loading">正在加载工作台…</p></main>
+<nav id="nav" aria-label="工作台导航"></nav>
+</div>
+<dialog id="dialog"></dialog><div id="toast" role="status"></div>
+<script>
+const content=document.querySelector('#content'), nav=document.querySelector('#nav'), dialog=document.querySelector('#dialog');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const entityMark=kind=>'<span class="entity-mark entity-'+kind+'" aria-hidden="true"></span>';
+const entityLabel=(kind,label)=>entityMark(kind)+label;
+const time=v=>v?esc(v.replace('T',' ').slice(0,16)):'—';
+const pages=[['home','首页','<path d="m3 10 9-7 9 7v10H5V10m4 10v-7h6v7"/>'],['events','活动','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>'],['bookings','报名','<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6m-6 4h6m-6 4h4"/>'],['verify','核销','<path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5m5-3 3 3 5-6"/>']];
+let state=null,page='home',filter='全部',eventId=null,query='',busy=false,timer;
+const eventOf=id=>state.events.find(e=>e.id===id);
+const btn=(label,action,id='',cls='btn')=>'<button class="'+cls+'" data-act="'+action+'" data-id="'+id+'">'+label+'</button>';
+const tag=s=>'<span class="tag '+(['待审核','待运营处理'].includes(s)?'warn':['已核销','已确认'].includes(s)?'done':['缺席','已拒绝','已取消'].includes(s)?'muted':'')+'">'+esc(s)+'</span>';
+const empty=s=>'<div class="card empty">'+esc(s)+'</div>';
+const pending=()=>state.bookings.filter(b=>b.status==='待审核'&&eventOf(b.event_id)?.phase!=='活动结束');
+const overdue=()=>state.bookings.filter(b=>b.display_status==='待运营处理');
+const live=()=>state.bookings.filter(b=>b.status==='已确认'&&eventOf(b.event_id)?.phase==='活动进行中');
+function notify(s){let t=document.querySelector('#toast');t.textContent=s;t.style.display='block';clearTimeout(timer);timer=setTimeout(()=>t.style.display='none',3000)}
+async function load(){try{let r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)throw Error();state=await r.json();render()}catch{content.innerHTML=empty('无法连接演示服务')+btn('重新加载','reload')}}
+function bookingCard(b){return '<article class="card"><div class="between">'+tag(b.display_status)+'<span class="sub">凭证 #'+b.id+'</span></div><h3>'+entityLabel('merchant',esc(b.name))+'</h3><div class="meta">'+entityLabel('event',esc(b.title))+'</div><div class="between"><span class="sub">'+esc(b.status)+' · '+esc(b.date)+'</span>'+btn('查看处理','booking',b.id,'btn alt')+'</div></article>'}
+function eventCard(e){return '<article class="card"><div class="between">'+tag(e.phase)+'<span class="sub">活动 #'+e.id+'</span></div><h3>'+entityLabel('event',esc(e.title))+'</h3><div class="meta">'+time(e.event_start)+' — '+time(e.event_end)+'</div><div class="meta">'+esc(e.location||e.venue_name||e.community)+'</div>'+(e.community?'<div class="entity-meta">'+entityLabel('area','社区 · '+esc(e.community))+'</div>':'')+'<div class="between"><span class="sub">名额 '+esc(e.capacity)+'</span>'+btn('报名名单','roster',e.id,'btn alt')+'</div></article>'}
+function section(title,body){return '<section class="section"><div class="between"><h2>'+title+'</h2></div>'+body+'</section>'}
+function render(){
+ if(!state)return;
+ document.querySelector('#title').textContent={home:'运营首页',events:'活动查询',bookings:'报名名单',verify:'现场核销'}[page];
+ nav.innerHTML=pages.map(([id,label,icon])=>'<button data-act="page" data-id="'+id+'" class="'+(page===id?'active':'')+'">'+(id==='events'?entityMark('event'):'<svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg>')+label+'</button>').join('');
+ if(page==='home'){
+ let todo=[...pending(),...overdue().filter(b=>!pending().some(p=>p.id===b.id))];
+ content.innerHTML='<div class="stats">'+[['待审核',pending().length,'pending'],['现场待核销',live().length,'live'],['待运营处理',overdue().length,'overdue']].map(([l,n,id])=>'<button class="stat" data-act="queue" data-id="'+id+'"><b>'+n+'</b><span>'+l+'</span></button>').join('')+'</div>'+section('运营待办',todo.length?todo.slice(0,8).map(bookingCard).join('')+btn('查看全部报名','page','bookings','btn alt full'):empty('暂无待办'))+section('进行中活动',state.events.filter(e=>e.phase==='活动进行中').map(eventCard).join('')||empty('暂无进行中的活动'));
+ }else if(page==='events'){
+ content.innerHTML='<form class="search" id="search"><input class="field" name="q" placeholder="搜索活动或地点" value="'+esc(query)+'"><button class="btn">查询</button></form>'+state.events.filter(e=>[e.title,e.location,e.community,e.venue_name].join(' ').includes(query)).map(eventCard).join('')||empty('暂无活动');
+ }else if(page==='bookings'){
+ let list=state.bookings.filter(b=>(eventId===null||b.event_id===eventId)&&(filter==='全部'||(filter==='现场待核销'?live().some(x=>x.id===b.id):b.display_status===filter)));
+ content.innerHTML=(eventId!==null?'<div class="notice between"><span>'+esc(eventOf(eventId)?.title)+'</span>'+btn('全部活动','clearEvent','','link')+'</div>':'')+'<div class="filters">'+['全部','待审核','已确认','现场待核销','待运营处理','已核销','已拒绝','缺席','已取消'].map(f=>btn(f,'filter',f,'chip '+(filter===f?'active':''))).join('')+'</div>'+(list.map(bookingCard).join('')||empty('暂无符合条件的报名'));
+ }else{
+ content.innerHTML='<div class="notice">输入本地演示凭证编号，例如 #1。正式扫码能力待正式端实施。</div><form class="search" id="lookup"><input class="field" name="code" inputmode="numeric" placeholder="凭证编号" required><button class="btn">查询</button></form>'+section('现场待核销',live().map(bookingCard).join('')||empty('暂无现场待核销记录'))+section('结束后待处理',overdue().filter(b=>b.status==='已确认').map(bookingCard).join('')||empty('暂无补核销记录'));
+ }
+}
+function showBooking(id){
+ let b=state.bookings.find(x=>x.id===Number(id));if(!b)return notify('报名不存在');
+ let e=eventOf(b.event_id), actions=[];
+ if(b.status==='待审核'){if(['商家报名阶段','报名结束待开始'].includes(e.phase))actions.push(['审核通过','approve']);if(e.status==='已发布')actions.push(['拒绝报名','reject'])}
+ if(b.status==='已确认'&&['活动进行中','活动结束'].includes(e.phase)){actions.push([e.phase==='活动结束'?'补核销':'现场核销','redeem'],['确认缺席','absent'])}
+ if(b.status==='已核销')actions.push(['撤销核销','undo']);
+ dialog.innerHTML='<div class="between"><h2>报名详情</h2>'+btn('×','close','','close')+'</div><div class="card">'+tag(b.display_status)+'<h3>'+entityLabel('merchant',esc(b.name))+'</h3><p class="meta">'+entityLabel('event',esc(b.title))+'</p><p class="meta">'+time(e.event_start)+' — '+time(e.event_end)+'</p><p class="meta">'+esc(e.location||e.venue_name||e.community)+'</p><p class="meta">凭证 #'+b.id+' · 原始状态 '+esc(b.status)+'</p>'+(b.reason?'<p class="meta">处理原因 '+esc(b.reason)+'</p>':'')+'</div><div class="actions">'+actions.map(([l,a])=>btn(l,a,b.id,a==='undo'||a==='absent'||a==='reject'?'btn danger':'btn')).join('')+'</div>';
+ if(!dialog.open)dialog.showModal()
+}
+function prepare(act,id){
+ let b=state.bookings.find(x=>x.id===Number(id)), e=eventOf(b.event_id);
+ let label={approve:'审核通过',reject:'拒绝报名',redeem:e.phase==='活动结束'?'补核销':'现场核销',undo:'撤销核销',absent:'确认缺席'}[act];
+ let required=act==='undo'||act==='reject'||(act==='redeem'&&e.phase==='活动结束');
+ dialog.innerHTML='<div class="between"><h2>'+label+'</h2>'+btn('×','close','','close')+'</div><p class="meta">'+esc(b.name)+' · '+esc(b.title)+'</p><p class="meta">'+(act==='undo'?'撤销后恢复一次预占。':act==='absent'?'按演示规则释放预占，不扣次数。':act==='redeem'?'确认商家已到场。':act==='approve'?'通过后预占一次权益。':'拒绝后保留处理记录。')+'</p><form id="commit" data-op="'+act+'" data-id="'+id+'"><label>处理原因'+(required?'（必填）':'（选填）')+'<textarea class="field" name="reason" '+(required?'required':'')+' placeholder="填写处理说明"></textarea></label><div class="actions">'+btn('返回详情','booking',id,'btn alt')+'<button class="btn">确认'+label+'</button></div></form>';
+}
+document.addEventListener('click',async ev=>{
+ let el=ev.target.closest('[data-act]');if(!el)return;
+ ev.preventDefault();
+ let a=el.dataset.act,id=el.dataset.id;
+ if(a==='page'){page=id;filter='全部';eventId=null;query='';if(dialog.open)dialog.close();render();window.scrollTo(0,0);load()}
+ else if(a==='queue'){page='bookings';eventId=null;filter={pending:'待审核',live:'现场待核销',overdue:'待运营处理'}[id];render();load()}
+ else if(a==='filter'){filter=id;render()}
+ else if(a==='roster'){page='bookings';eventId=Number(id);filter='全部';render();load()}
+ else if(a==='clearEvent'){eventId=null;render()}
+ else if(a==='booking')showBooking(id);
+ else if(a==='close')dialog.close();
+ else if(a==='reload')load();
+ else if(['approve','reject','redeem','undo','absent'].includes(a))prepare(a,id);
+});
+document.addEventListener('submit',async ev=>{
+ ev.preventDefault();let f=ev.target,d=new FormData(f);
+ if(f.id==='search'){query=String(d.get('q')).trim();render()}
+ if(f.id==='lookup'){let code=String(d.get('code')).trim().replace(/^#/,'');if(!/^\d+$/.test(code))return notify('请输入数字凭证编号');showBooking(Number(code))}
+ if(f.id==='commit'&&!busy){
+ let reason=String(d.get('reason')||'').trim();if(f.querySelector('textarea').required&&!reason)return notify('请填写处理原因');
+ busy=true;f.querySelector('button:not([type])')?.setAttribute('disabled','');
+ try{let r=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:f.dataset.op,id:Number(f.dataset.id),reason})});let result=await r.json();if(!r.ok)throw Error(result.error||'操作失败');dialog.close();await load();notify('处理成功，数据已同步')}
+ catch(e){notify(e.message);await load();dialog.close()}finally{busy=false}
+ }
+});
+load();
+</script>
+</body>
+</html>

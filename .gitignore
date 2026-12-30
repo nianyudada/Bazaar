@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-*
+*.log
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Local source material and verification evidence
+community_seed.json
+official_estate_addresses.json
+official_region_additions.json
+official_region_evidence.json
+official_region_updates.json
+map-locations.json
+map-check.png
+*.xlsx
+*.xls

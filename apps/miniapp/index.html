@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7f3">
+  <title>邻聚 · 商家小程序模拟端</title>
+  <link rel="stylesheet" href="/merchant/merchant.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="mobile-ui">
+  <script src="/identity-preview.js"></script>
+  <div class="phone">
+    <header class="topbar">
+      <a class="identity" href="/merchant" aria-label="邻聚商家首页"><span class="logo">邻</span><span>邻聚 <small>商家服务</small></span></a>
+      <a class="admin-return" href="/">返回管理端 ↗</a>
+    </header>
+    <main id="content" aria-live="polite"><p class="lj-loading">正在加载商家数据…</p></main>
+    <nav id="navigation" aria-label="商家导航"></nav>
+  </div>
+  <dialog id="dialog"></dialog>
+  <div id="toast" role="status"></div>
+  <script src="/merchant/merchant.js"></script>
+</body>
+</html>
